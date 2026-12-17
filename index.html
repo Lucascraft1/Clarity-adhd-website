@@ -258,7 +258,7 @@ nav {
 .timeline-item:last-child { border-bottom: none; }
 .timeline-week {
   font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--sage); width: 56px; flex-shrink: 0; padding-top: 2px;
+  color: var(--sage); width: 76px; flex-shrink: 0; padding-top: 2px; line-height: 1.35;
 }
 .timeline-content { flex: 1; }
 .timeline-title { font-size: 14px; font-weight: 600; color: white; margin-bottom: 2px; }
@@ -662,29 +662,36 @@ footer {
         <div class="timeline-item">
           <div class="timeline-week">Week 1</div>
           <div class="timeline-content">
-            <div class="timeline-title">Comprehensive Evaluation</div>
+            <div class="timeline-title">Intake: Comprehensive Evaluation</div>
             <div class="timeline-desc">60-min deep-dive. History, symptoms, goals.</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="timeline-week">Week 2</div>
+          <div class="timeline-week">On your own time</div>
           <div class="timeline-content">
-            <div class="timeline-title">QbCheck + Medication #1</div>
-            <div class="timeline-desc">Remote QbCheck done from home, plus first medication trial.</div>
+            <div class="timeline-title">QbCheck at Home</div>
+            <div class="timeline-desc">Remote QbCheck, done from home on your own schedule.</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="timeline-week">Weeks 3 to 4</div>
+          <div class="timeline-week">Next visit</div>
           <div class="timeline-content">
-            <div class="timeline-title">Up to two more options if needed</div>
-            <div class="timeline-desc">Most people compare two or three medications. If the first one works well, we may not need more.</div>
+            <div class="timeline-title">QbCheck Review + Medication Trial #1</div>
+            <div class="timeline-desc">We go over your QbCheck results and start your first medication trial.</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="timeline-week">Week 5</div>
+          <div class="timeline-week">A week apart</div>
           <div class="timeline-content">
-            <div class="timeline-title">Choose the best fit</div>
-            <div class="timeline-desc">Last appointment. If medication is helping, switch to extended release of the option that fit best, then a 2-week trial after that visit. About 7 weeks from the first appointment.</div>
+            <div class="timeline-title">Medication Trials #2 and #3</div>
+            <div class="timeline-desc">Two more trial visits, a week apart. Most people compare two or three medications. If the first one works well, we may not need more.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Two weeks later</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Extended-Release Transition Check-In</div>
+            <div class="timeline-desc">Two weeks after your last trial visit, we check in to transition to extended release of the option that fit best. About 7 weeks from the first appointment.</div>
           </div>
         </div>
       </div>
@@ -783,7 +790,7 @@ footer {
     <div class="about-photo" style="background:none;overflow:hidden;border-radius:24px;"><img src="/headshot.jpg" loading="lazy" decoding="async" alt="Lucas Craft, PA-C, physician assistant focused on adult ADHD care in Washington" style="width:100%;height:100%;object-fit:cover;object-position:center top;"></div>
     <div class="about-stat-pill">
       <div class="about-stat-num">3+</div>
-      <div class="about-stat-label">Years focused on<br>adult ADHD care</div>
+      <div class="about-stat-label">years focused on<br>adult ADHD care</div>
     </div>
   </div>
   <div class="about-content">
@@ -809,7 +816,7 @@ footer {
   <div style="text-align:center;max-width:620px;margin:0 auto">
     <div style="font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--sage-light);margin-bottom:12px">Transparent Pricing</div>
     <h2 style="font-family:'Fraunces',serif;font-size:clamp(32px,3.5vw,48px);font-weight:300;color:white;line-height:1.1">Clear pricing.<br>No surprises.</h2>
-    <p style="font-size:16.5px;color:rgba(255,255,255,0.75);line-height:1.7;margin-top:16px">Most patients choose the complete program. Individual visits are available if you'd rather pay as you go.</p>
+    <p style="font-size:16.5px;color:rgba(255,255,255,0.75);line-height:1.7;margin-top:16px">Most patients choose the complete program. The evaluation can also be booked on its own if that's all you need.</p>
   </div>
 
   <div class="pricing-split">
@@ -823,11 +830,12 @@ footer {
       <div class="p-save">Save $176 vs. paying individually</div>
       <div class="p-plan">Prefer to spread it out? Split into <strong>3 or 4 monthly payments</strong> at no additional cost.</div>
       <ul class="p-list" style="margin-top:24px">
-        <li>60-min comprehensive evaluation <span class="p-tag">($325)</span></li>
-        <li>FDA-cleared QbCheck <span class="p-tag">($200)</span></li>
-        <li>QbCheck review &amp; diagnosis <span class="p-tag">($225)</span></li>
-        <li>Three follow-up visits <span class="p-tag">($525)</span></li>
-        <li>Structured medication optimization (up to three trials, individualized)</li>
+        <li>Visit 1: 60-min comprehensive evaluation <span class="p-tag">($325)</span></li>
+        <li>QbCheck, done at home on your own time <span class="p-tag">($200)</span></li>
+        <li>Visit 2: QbCheck review, diagnosis &amp; first medication trial <span class="p-tag">($225)</span></li>
+        <li>Visits 3-4: medication trials 2 and 3, a week apart</li>
+        <li>Visit 5: extended-release transition check-in, two weeks later</li>
+        <li>Visits 3-5 together: three follow-up visits <span class="p-tag">($525)</span></li>
         <li>Maintenance plan &amp; secure portal messaging</li>
       </ul>
       <a href="sms:+13604537663" class="p-btn">Text to get started</a>
@@ -872,7 +880,7 @@ footer {
 
   </div>
 
-  <p style="text-align:center;font-size:14px;color:rgba(255,255,255,0.75);margin-top:34px;max-width:620px;margin-left:auto;margin-right:auto;line-height:1.7">After the program, ongoing care is $175 per visit, typically every one to three months. Most established patients spend about $700 a year.</p>
+  <p style="text-align:center;font-size:14px;color:rgba(255,255,255,0.75);margin-top:34px;max-width:620px;margin-left:auto;margin-right:auto;line-height:1.7">After the program, ongoing care is $175 per visit. Once you're stable and we're not making changes, that's usually about every three months, roughly $700 a year for most established patients. If something comes up or we need to adjust things, we'll meet sooner; it's $175 each time. Extended follow-ups are $225 when something more complex comes up.</p>
   <p style="text-align:center;font-size:14px;color:rgba(255,255,255,0.75);margin-top:18px">Not sure where to start? Text or email to schedule an intake, or to set up an optional free 15-minute consult: <a href="sms:+13604537663" class="cta-sms">360-453-7663</a> <span aria-hidden="true">|</span> <a href="mailto:lucas@clarityadhdwa.com" class="cta-email">lucas@clarityadhdwa.com</a></p>
   <p style="text-align:center;font-size:14px;color:rgba(255,255,255,0.75);margin-top:10px">Cash-pay only &middot; Superbills provided &middot; HSA/FSA accepted</p>
 </section>
@@ -918,12 +926,12 @@ footer {
 
     <details style="background:white;border-radius:12px;padding:20px 24px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,0.04);">
       <summary style="font-size:16px;font-weight:600;color:var(--warm-dark);cursor:pointer;">Do you treat conditions other than ADHD?</summary>
-      <p style="font-size:16px;color:var(--warm-mid);line-height:1.7;margin-top:12px;">Yes. Depression, anxiety, insomnia, and other conditions commonly co-occur with adult ADHD, and treating one without accounting for the others rarely works well. Your evaluation screens for co-occurring conditions, and your treatment plan can address them alongside ADHD. See our <a href="/conditions" style="color:var(--sage);font-weight:600;">conditions treated</a> page for details.</p>
+      <p style="font-size:16px;color:var(--warm-mid);line-height:1.7;margin-top:12px;">Alongside ADHD, yes: anxiety, depression, and insomnia, since they commonly travel with it and treating one while ignoring the others rarely works well. I don't treat those as standalone issues without ADHD, and I refer out bipolar I, psychosis, significant eating disorders, and active substance use disorder, since those need a fuller team than a solo telehealth practice. Your evaluation screens for all of this either way. See our <a href="/conditions" style="color:var(--sage);font-weight:600;">conditions treated</a> page for details.</p>
     </details>
 
     <details style="background:white;border-radius:12px;padding:20px 24px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,0.04);">
       <summary style="font-size:16px;font-weight:600;color:var(--warm-dark);cursor:pointer;">What is a PA-C?</summary>
-      <p style="font-size:16px;color:var(--warm-mid);line-height:1.7;margin-top:12px;">A Physician Assistant Certified (PA-C) is a licensed medical provider who evaluates, diagnoses, and prescribes medication. Lucas Craft, MMS, PA-C practices in collaboration with a licensed physician in accordance with Washington State law (RCW 18.71A), with a clinical focus on adult ADHD and commonly co-occurring conditions.</p>
+      <p style="font-size:16px;color:var(--warm-mid);line-height:1.7;margin-top:12px;">A Physician Assistant-Certified (PA-C) is a licensed medical provider who evaluates, diagnoses, and prescribes medication. Lucas Craft, MMS, PA-C practices in collaboration with a licensed physician in accordance with Washington State law (RCW 18.71A), with a clinical focus on adult ADHD and commonly co-occurring conditions.</p>
     </details>
 
     <details style="background:white;border-radius:12px;padding:20px 24px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,0.04);">
