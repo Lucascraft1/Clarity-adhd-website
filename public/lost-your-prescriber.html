@@ -231,9 +231,9 @@ details.faq-item p{font-size:16px;color:var(--warm-mid);line-height:1.7;margin-t
     <a href="/blog">Blog</a>
     <a href="/forms">Patient Forms</a>
     <a href="/contact">Contact</a>
-    <span class="nav-contact"><a href="sms:+13604537663" class="nav-contact-num">Text 360-453-7663</a><a href="mailto:lucas@clarityadhdwa.com" class="nav-contact-email">lucas@clarityadhdwa.com</a></span>
+    <a href="https://lucas-craft.clientsecure.me" target="_blank" rel="noopener" class="nav-cta" style="color:#ffffff !important;">Book online</a>
   </div>
-  <a href="sms:+13604537663" class="nav-cta nav-cta-mobile" style="color:#ffffff !important;">Text to book</a>
+  <a href="https://lucas-craft.clientsecure.me" target="_blank" rel="noopener" class="nav-cta nav-cta-mobile" style="color:#ffffff !important;">Book online</a>
   <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu"><span></span></button>
 </nav>
 <script>
@@ -281,7 +281,7 @@ details.faq-item p{font-size:16px;color:var(--warm-mid);line-height:1.7;margin-t
       <div class="step-num" style="width:auto;"><span class="wk">Optional</span></div>
       <div>
         <h3>Optional: free 15-minute consultation</h3>
-        <p>If you'd like to talk first, text or email to set up a short video call. We can confirm this is a reasonable fit before anyone spends money, and you can say up front how much medication you have left, because that changes how we schedule everything after this. You can also skip this and schedule your transfer intake directly.</p>
+        <p>If you'd like to talk first, click the Contact button in the client portal to request a short video call. We can confirm this is a reasonable fit before anyone spends money, and you can say up front how much medication you have left, because that changes how we schedule everything after this. You can also skip this and <a href="https://lucas-craft.clientsecure.me" target="_blank" rel="noopener">book your transfer intake online</a> directly.</p>
       </div>
     </div>
     <div class="step">
@@ -350,9 +350,9 @@ details.faq-item p{font-size:16px;color:var(--warm-mid);line-height:1.7;margin-t
   </div>
 
   <div class="cta-box">
-    <p>Clarity ADHD is a telehealth practice focused on adult ADHD care serving adults across Washington State. Text or email to schedule a transfer intake, or start with an optional free 15-minute consult if you'd like to talk first. You can also <a href="/contact">get in touch</a> with questions first.</p>
-    <p class="consult-cta">Text or email to schedule an intake or an optional free 15-minute consult: <a href="sms:+13604537663" class="cta-sms">360-453-7663</a> <span aria-hidden="true">|</span> <a href="mailto:lucas@clarityadhdwa.com" class="cta-email">lucas@clarityadhdwa.com</a></p>
-    <p class="consult-privacy">Please don't include health details in texts or emails; we'll talk about those on a call.</p>
+    <p>Clarity ADHD is a telehealth practice focused on adult ADHD care serving adults across Washington State. Book your transfer intake online in the <a href="https://lucas-craft.clientsecure.me" target="_blank" rel="noopener">client portal</a>, or click the Contact button in the portal if you'd like an optional free 15-minute consult first. You can also <a href="/contact">get in touch</a> with questions first.</p>
+    <a href="https://lucas-craft.clientsecure.me" target="_blank" rel="noopener">Book your evaluation online</a>
+    <p class="consult-privacy">Want an optional free 15-minute consult first? Click the Contact button in the portal.</p>
   </div>
 
 </div>
@@ -379,7 +379,10 @@ details.faq-item p{font-size:16px;color:var(--warm-mid);line-height:1.7;margin-t
 <footer>
   <div class="footer-logo">Clarity <span>ADHD</span></div>
   <div class="footer-copy">Lucas Craft, MMS, PA-C &nbsp;&middot;&nbsp; <a href="tel:+13604537663" style="color:inherit;text-decoration:none;">(360) 453-7663</a> &nbsp;&middot;&nbsp; <a href="mailto:lucas@clarityadhdwa.com" style="color:inherit;text-decoration:none;">lucas@clarityadhdwa.com</a> &nbsp;&middot;&nbsp; &copy; 2026 Clarity ADHD</div>
-  <p class="footer-cta">Text or email to schedule an intake or an optional free 15-minute consult: <a href="sms:+13604537663" class="cta-sms">360-453-7663</a> <span aria-hidden="true">|</span> <a href="mailto:lucas@clarityadhdwa.com" class="cta-email">lucas@clarityadhdwa.com</a></p>
+  <div class="footer-cta">
+    <a href="https://lucas-craft.clientsecure.me" target="_blank" rel="noopener" class="footer-book" style="color:#ffffff !important;">Book your evaluation online</a>
+    <p class="footer-book-note">Want an optional free 15-minute consult first? Click the Contact button in the portal.</p>
+  </div>
 </footer>
 
 <!-- clarity-analytics -->
@@ -390,8 +393,25 @@ details.faq-item p{font-size:16px;color:var(--warm-mid);line-height:1.7;margin-t
     p.transport_type = "beacon";
     if (typeof gtag === "function") gtag("event", n, p);
   }
+  function bookClick(a){
+    ev("book_click", {
+      page_path: location.pathname,
+      link_text: (a.textContent || "").trim().slice(0, 60),
+      cta_location: a.className || "inline"
+    });
+  }
+  document.addEventListener("auxclick", function(e){
+    if (e.button !== 1 || !e.target || !e.target.closest) return;
+    var a = e.target.closest('a[href*="clientsecure.me"]');
+    if (a) bookClick(a);
+  }, true);
   document.addEventListener("click", function(e){
     if (!e.target || !e.target.closest) return;
+    var a = e.target.closest('a[href*="clientsecure.me"]');
+    if (a) {
+      bookClick(a);
+      return;
+    }
     var c = e.target.closest('a[href^="sms:"], a[href^="tel:"], a[href^="mailto:"]');
     if (!c) return;
     var h = c.getAttribute("href");
