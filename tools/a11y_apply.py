@@ -3,10 +3,10 @@
 
 Usage: python3 tools/a11y_apply.py [file ...]   (no args = every page)
 Use it on new blog posts before merging. It:
-  * replaces online booking links with the text or email consult CTA, and tracks sms/tel/mailto clicks as contact_click
+  * converts any leftover text or email consult CTA back to the online booking buttons (client portal)
   * raises small font sizes (body 16 to 17px, fine print 14px, uppercase labels 12px)
   * swaps low-contrast text colors for WCAG AA versions
-  * links /a11y.css, adds the skip link, the <main> landmark and the phone "Text to book" button
+  * links /a11y.css, adds the skip link, the <main> landmark and the phone "Book online" button
   * on blog posts, adds "On this page" jump links built from the h2 headings
 Write any Short answer box by hand; this script never writes summaries.
 """
@@ -14,8 +14,7 @@ import re, glob, sys, os, html
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 files = sys.argv[1:] or (['index.html'] + sorted(glob.glob('public/*.html')) + sorted(glob.glob('public/blog/*.html')))
 files = [f for f in files if 'googlebc' not in f]
-OLD = 'href="https://lucas-craft.clientsecure.me"'
-NEW = 'href="https://lucas-craft.clientsecure.me/request/service"'
+# Booking links use the single portal link https://lucas-craft.clientsecure.me (no /request/service rewrite).
 
 def map_size(v, upper):
     if v <= 0: return v
@@ -41,10 +40,9 @@ def fix_decls(decls):
 def fix_css(css):
     return re.sub(r'\{([^{}]*)\}', lambda m: '{' + fix_decls(m.group(1)) + '}', css)
 
-MOBILE = '  <a href="sms:+13604537663" class="nav-cta nav-cta-mobile" style="color:#ffffff !important;">Text to book</a>\n'
+MOBILE = '  <a href="https://lucas-craft.clientsecure.me" target="_blank" rel="noopener" class="nav-cta nav-cta-mobile" style="color:#ffffff !important;">Book online</a>\n'
 for f in files:
     s = open(f, encoding='utf-8').read(); o = s
-    s = s.replace(OLD, NEW)
     # style blocks (skip font-face block: harmless anyway)
     s = re.sub(r'(<style>)(.*?)(</style>)', lambda m: m.group(1) + fix_css(m.group(2)) + m.group(3), s, flags=re.S)
     # inline style attributes
@@ -110,53 +108,59 @@ for f in files:
         apply(f)
 print('done', len(files), 'files')
 
-# ---- text or email consult CTA (no online booking links) ----
-PHONE_SMS = 'sms:+13604537663'
-EMAIL = 'lucas@clarityadhdwa.com'
-CTA = ('Text or email to set up your free 15-minute consult: '
-       '<a href="sms:+13604537663" class="cta-sms">360-453-7663</a> <span aria-hidden="true">|</span> '
-       '<a href="mailto:lucas@clarityadhdwa.com" class="cta-email">lucas@clarityadhdwa.com</a>')
-PRIVACY = "Please don't include health details in texts or emails; we'll talk about those during the consult."
-BOOK = r'<a href="https://lucas-craft\.clientsecure\.me[^"]*"[^>]*>'
-NAV_CONTACT = ('<span class="nav-contact"><a href="sms:+13604537663" class="nav-contact-num">Text 360-453-7663</a>'
-               '<a href="mailto:lucas@clarityadhdwa.com" class="nav-contact-email">lucas@clarityadhdwa.com</a></span>')
-ANALYTICS_OLD_START = '  function bookClick(a){'
-ANALYTICS_NEW = '''  document.addEventListener("click", function(e){
+# ---- online booking CTA (client portal) ----
+# New posts copied from an older post may still carry the text or email consult CTA.
+# Convert those back to the online booking buttons that point at the portal home page.
+PORTAL = 'https://lucas-craft.clientsecure.me'
+HELPER = 'Want an optional free 15-minute consult first? Click the Contact button in the portal.'
+TXT_EM = (r'<a href="sms:\+13604537663" class="cta-sms">360-453-7663</a> <span aria-hidden="true">\|</span> '
+          r'<a href="mailto:lucas@clarityadhdwa\.com" class="cta-email">lucas@clarityadhdwa\.com</a>')
+NAV_CONTACT = re.compile(r'<span class="nav-contact">.*?</span>', re.S)
+NAV_BOOK = '<a href="' + PORTAL + '" target="_blank" rel="noopener" class="nav-cta" style="color:#ffffff !important;">Book online</a>'
+MOBILE_SMS = '<a href="sms:+13604537663" class="nav-cta nav-cta-mobile" style="color:#ffffff !important;">Text to book</a>'
+MOBILE_BOOK = '<a href="' + PORTAL + '" target="_blank" rel="noopener" class="nav-cta nav-cta-mobile" style="color:#ffffff !important;">Book online</a>'
+def footer_book(light):
+    color = 'var(--warm-dark)' if light else '#ffffff'
+    return ('<div class="footer-cta">\n    <a href="' + PORTAL + '" target="_blank" rel="noopener" class="footer-book" style="color:' + color + ' !important;">Book your evaluation online</a>\n'
+            '    <p class="footer-book-note">' + HELPER + '</p>\n  </div>')
+ANALYTICS_CONTACT_START = '''  document.addEventListener("click", function(e){
     if (!e.target || !e.target.closest) return;
-    var c = e.target.closest('a[href^="sms:"], a[href^="tel:"], a[href^="mailto:"]');
-    if (!c) return;
-    var h = c.getAttribute("href");
-    ev("contact_click", {
+    var c = e.target.closest('a[href^="sms:"], a[href^="tel:"], a[href^="mailto:"]');'''
+ANALYTICS_BOOK = '''  function bookClick(a){
+    ev("book_click", {
       page_path: location.pathname,
-      method: h.indexOf("sms:") === 0 ? "text" : (h.indexOf("tel:") === 0 ? "phone" : "email"),
-      link_text: (c.textContent || "").trim().slice(0, 60),
-      cta_location: ((c.className || "inline") + (c.parentElement && c.parentElement.className ? " in " + c.parentElement.className : "")).slice(0, 80)
+      link_text: (a.textContent || "").trim().slice(0, 60),
+      cta_location: a.className || "inline"
     });
+  }
+  document.addEventListener("auxclick", function(e){
+    if (e.button !== 1 || !e.target || !e.target.closest) return;
+    var a = e.target.closest('a[href*="clientsecure.me"]');
+    if (a) bookClick(a);
   }, true);
-'''
-def consult_cta(s):
-    # header: desktop shows number and email, phones get a Text to book button
-    s = re.sub(BOOK + r'Book Consultation</a>', NAV_CONTACT, s)
-    s = re.sub(r'<a href="https://lucas-craft\.clientsecure\.me[^"]*"[^>]*class="nav-cta nav-cta-mobile"[^>]*>[^<]*</a>',
-               '<a href="sms:+13604537663" class="nav-cta nav-cta-mobile" style="color:#ffffff !important;">Text to book</a>', s)
-    # footer button
-    s = re.sub(BOOK + r'Book Now</a>', '<p class="footer-cta">' + CTA + '</p>', s)
-    # cta-box buttons
-    s = re.sub(r'\n(\s*)' + BOOK + r'Book (?:a|a Free) (?:Consultation|15-Minute Consultation)</a>',
-               lambda m: '\n' + m.group(1) + '<p class="consult-cta">' + CTA + '</p>\n' + m.group(1) + '<p class="consult-privacy">' + PRIVACY + '</p>', s)
-    s = s.replace('<p>Ready to get started? Book a consultation through our secure patient portal. Questions first? <a href="/contact">Contact us</a>.</p>',
-                  '<p>Ready to get started? The first step is a short, free video call with me. Questions first? <a href="/contact">Contact us</a>.</p>')
-    s = s.replace('<p>Ready to get started? Book a consultation through our secure patient portal.</p>',
-                  '<p>Ready to get started? The first step is a short, free video call with me.</p>')
-    # inline blog CTAs
-    s = re.sub(r'(?:: | or |\. )' + BOOK + r'Book a free consult</a>', '. ' + CTA, s)
-    # footer info text sits inside a labelled landmark (axe region rule)
-    s = s.replace('<div class="footer-info">', '<div class="footer-info" role="region" aria-label="Site information">')
-    # analytics: contact clicks replace book_click
-    if ANALYTICS_OLD_START in s:
-        a = s.index(ANALYTICS_OLD_START); b = s.index('  if ("IntersectionObserver"', a)
-        s = s[:a] + ANALYTICS_NEW + s[b:]
+  document.addEventListener("click", function(e){
+    if (!e.target || !e.target.closest) return;
+    var a = e.target.closest('a[href*="clientsecure.me"]');
+    if (a) {
+      bookClick(a);
+      return;
+    }
+    var c = e.target.closest('a[href^="sms:"], a[href^="tel:"], a[href^="mailto:"]');'''
+def online_booking(s, f):
+    # restore GA4 book_click tracking if a page still has the contact-only listener
+    if 'function bookClick(a){' not in s and ANALYTICS_CONTACT_START in s:
+        s = s.replace(ANALYTICS_CONTACT_START, ANALYTICS_BOOK, 1)
+    s = NAV_CONTACT.sub(NAV_BOOK, s)
+    s = s.replace(MOBILE_SMS, MOBILE_BOOK)
+    light = 'footer-light' in s
+    s = re.sub(r'<p class="footer-cta">Text or email to [^<]*?' + TXT_EM + r'</p>', lambda m: footer_book(light), s)
+    s = re.sub(r'<p class="consult-cta">Text or email to [^<]*?' + TXT_EM + r'</p>\n(\s*)<p class="consult-privacy">Please don\'t include health details in texts or emails;[^<]*</p>',
+               lambda m: '<a href="' + PORTAL + '" target="_blank" rel="noopener">Book your evaluation online</a>\n' + m.group(1) + '<p class="consult-privacy">' + HELPER + '</p>', s)
+    s = re.sub(r'Text or email to schedule an intake or an optional free 15-minute consult: ' + TXT_EM,
+               'Book your evaluation online in the <a href="' + PORTAL + '" target="_blank" rel="noopener">client portal</a>. ' + HELPER, s)
+    if 'href="sms:' in s:
+        print('WARNING: text/SMS booking link remains in', f, '(fix by hand)')
     return s
 for f in files:
-    s = open(f, encoding='utf-8').read(); n = consult_cta(s)
+    s = open(f, encoding='utf-8').read(); n = online_booking(s, f)
     if n != s: open(f, 'w', encoding='utf-8').write(n)
