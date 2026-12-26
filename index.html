@@ -190,6 +190,7 @@ nav {
 .hero-action > a { white-space: nowrap; }
 .hero-action > a { align-self: flex-start; }
 .hero-note { font-size: 14px; line-height: 1.5; color: var(--warm-mid); }
+.hero-access { font-size: 16px; font-weight: 700; color: var(--warm-dark); margin-top: 20px; }
 .hero-transfer { font-size: 14px; color: var(--warm-mid); margin-top: 20px; }
 .hero-transfer a { color: var(--warm-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .trust-line { width: 100%; font-size: 14px; font-weight: 700; color: var(--warm-mid); }
@@ -565,6 +566,18 @@ footer {
 .alc-price sup { font-size:14px; position:relative; top:-8px; }
 .alc-foot { margin-top:24px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); font-size:14px; color:rgba(255,255,255,0.75); line-height:1.65; }
 @media (max-width:880px) { .pricing-split { grid-template-columns:1fr; gap:22px; } }
+/* Google reviews block (inside the dark pricing section) */
+.google-reviews { max-width: 760px; margin: 40px auto 0; padding: 30px 34px; border-radius: 20px; background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.09); text-align: left; }
+.gr-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.gr-stars { color: #F2C14E; font-size: 18px; letter-spacing: 0.12em; line-height: 1; }
+.gr-rating { font-size: 15px; font-weight: 700; color: #ffffff; }
+.gr-quote { margin: 18px 0 0; padding: 0; }
+.gr-quote p { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 17.5px; line-height: 1.65; color: rgba(255,255,255,0.9); }
+.gr-quote .gr-by { margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--sage-light); }
+.gr-link { display: inline-block; margin-top: 18px; font-size: 14px; font-weight: 700; color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+.gr-link:hover { color: var(--sage-light); }
+.gr-link:focus-visible { outline: 3px solid var(--sage-light); outline-offset: 3px; border-radius: 2px; }
+@media (max-width: 600px) { .google-reviews { margin-top: 32px; padding: 24px 20px; } .gr-quote p { font-size: 16.5px; } }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L728H1Q5SG"></script>
@@ -631,7 +644,7 @@ footer {
     <h1>Adult ADHD evaluation and medication management by telehealth, anywhere in Washington.</h1>
     <div class="hero-intro">
       <img src="/headshot-160.jpg" class="hero-headshot" width="76" height="76" alt="Lucas Craft, MMS, PA-C" decoding="async" fetchpriority="high">
-      <p class="hero-sub">I'm Lucas Craft, PA-C. I see you at every visit, from a 60-minute evaluation through a structured plan to find out whether medication helps, and which option fits best.</p>
+      <p class="hero-sub">I'm Lucas Craft, a psychiatric PA-C. I see you at every visit, from a 60-minute evaluation through a structured plan to find out whether medication helps, and which option fits best.</p>
     </div>
     <p class="hero-desc">Cash-pay telehealth for adults 18 and older. No insurance billing.</p>
     <div class="hero-actions">
@@ -644,6 +657,7 @@ footer {
         <p class="hero-note">The 5-visit program is $1,099, payable in 3 or 4 monthly payments.</p>
       </div>
     </div>
+    <p class="hero-access">Weekend appointments. Telehealth anywhere in Washington.</p>
     <p class="hero-transfer">Already diagnosed and need to transfer your care? <a href="/lost-your-prescriber">Start here</a>.</p>
     <div class="trust-row">
       <p class="trust-line">Lucas Craft, MMS, PA-C · NCCPA board-certified physician assistant · Adult ADHD-focused care</p>
@@ -882,6 +896,18 @@ footer {
   <p style="text-align:center;font-size:14px;color:rgba(255,255,255,0.75);margin-top:34px;max-width:620px;margin-left:auto;margin-right:auto;line-height:1.7">After the program, ongoing care is $175 per visit. Once you're stable and we're not making changes, that's usually about every three months, roughly $700 a year for most established patients. If something comes up or we need to adjust things, we'll meet sooner; it's $175 each time. Extended follow-ups are $225 when something more complex comes up.</p>
   <p style="text-align:center;font-size:14px;color:rgba(255,255,255,0.75);margin-top:18px">Not sure where to start? Book your evaluation online in the client portal, or click the Contact button there if you'd like an optional free 15-minute consult first.</p>
   <p style="text-align:center;font-size:14px;color:rgba(255,255,255,0.75);margin-top:10px">Cash-pay only &middot; Superbills provided &middot; HSA/FSA accepted</p>
+  <!-- Google reviews: rating, consented quote, link -->
+  <div class="google-reviews" id="google-reviews" role="region" aria-label="Google reviews">
+    <div class="gr-head">
+      <span class="gr-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <span class="gr-rating">5.0 stars on Google (5 reviews)</span>
+    </div>
+    <blockquote class="gr-quote">
+      <p>"Working with Lucas was one of the best decisions I've ever made! His approach to treating ADHD is educational, patient-centered, and rooted in common sense. With Lucas, you get an incredibly thoughtful and thorough approach to trialing a variety of medications, and tracking all of the outcomes to find the best one for you! If you're nervous about ADHD treatment, or particularly sensitive to medications, you will not find a better provider for your needs. Highly HIGHLY recommend!!"</p>
+      <p class="gr-by">Rachel Parks, Google review</p>
+    </blockquote>
+    <a class="gr-link" href="https://www.google.com/maps/place/Clarity+ADHD/@47.2729926,-120.8825225,7z/data=!3m1!4b1!4m6!3m5!1s0x159f16989cad235:0x466c7d1dabe85fc6!8m2!3d47.2729926!4d-120.8825225!16s%2Fg%2F11npn79j6r" target="_blank" rel="noopener noreferrer">Read all reviews on Google</a>
+  </div>
 </section>
 
 <!-- FAQ SECTION -->
