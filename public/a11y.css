@@ -88,3 +88,5 @@ footer .footer-book-note{margin:0;font-size:14px;line-height:1.6}
 .cta-box p.consult-privacy{margin-top:12px}
 .after-book a.gs-btn{display:inline-block;margin:8px 0 0;background:var(--warm-dark);color:#ffffff;padding:8px 18px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none}
 .after-book a.gs-btn:hover{background:#3F5140}
+footer .footer-book-note a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.hero-note a{color:var(--warm-dark);font-weight:700;text-decoration:underline;text-underline-offset:2px}
