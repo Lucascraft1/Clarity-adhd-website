@@ -113,11 +113,11 @@ print('done', len(files), 'files')
 # Convert those back to the online booking buttons that point at the portal home page.
 PORTAL = 'https://lucas-craft.clientsecure.me'
 HELPER = 'Want an optional free 15-minute consult first? Click the Contact button in the portal.'
-TXT_EM = (r'<a href="sms:\+13604537663" class="cta-sms">360-453-7663</a> <span aria-hidden="true">\|</span> '
+TXT_EM = (r'<a href="sms:\+12064295144" class="cta-sms">206-429-5144</a> <span aria-hidden="true">\|</span> '
           r'<a href="mailto:lucas@clarityadhdwa\.com" class="cta-email">lucas@clarityadhdwa\.com</a>')
 NAV_CONTACT = re.compile(r'<span class="nav-contact">.*?</span>', re.S)
 NAV_BOOK = '<a href="' + PORTAL + '" target="_blank" rel="noopener" class="nav-cta" style="color:#ffffff !important;">Book online</a>'
-MOBILE_SMS = '<a href="sms:+13604537663" class="nav-cta nav-cta-mobile" style="color:#ffffff !important;">Text to book</a>'
+MOBILE_SMS = '<a href="sms:+12064295144" class="nav-cta nav-cta-mobile" style="color:#ffffff !important;">Text to book</a>'
 MOBILE_BOOK = '<a href="' + PORTAL + '" target="_blank" rel="noopener" class="nav-cta nav-cta-mobile" style="color:#ffffff !important;">Book online</a>'
 def footer_book(light):
     color = 'var(--warm-dark)' if light else '#ffffff'

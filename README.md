@@ -75,7 +75,7 @@ Click the copyright text at the bottom of the homepage **5 times** to open the p
 ## Contact Info
 
 - Email: lucas@clarityadhdwa.com
-- Phone: (360) 453-7663
+- Phone: (206) 429-5144
 - Website: clarityadhdwa.com
 
 Lucas Craft, MMS, PA-C — Clarity ADHD, PLLC

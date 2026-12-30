@@ -556,7 +556,7 @@ function Footer({setPage,sectionRefs,onFooterClick}){
           <div>
             <h4 style={{fontWeight:600,marginBottom:14,fontSize:14}}>Contact</h4>
             <div style={{display:"flex",flexDirection:"column",gap:10}}>
-              {[[I.mapPin,"Serving all of Washington State"],[I.monitor,"100% Telehealth Practice"],[I.messageCircle,"lucas@clarityadhdwa.com"],[I.phone,"(360) 453-7663"],[I.arrowRight,"clarityadhdwa.com"]].map(([ic,txt])=>(
+              {[[I.mapPin,"Serving all of Washington State"],[I.monitor,"100% Telehealth Practice"],[I.messageCircle,"lucas@clarityadhdwa.com"],[I.phone,"(206) 429-5144"],[I.arrowRight,"clarityadhdwa.com"]].map(([ic,txt])=>(
                 <div key={txt} style={{display:"flex",alignItems:"center",gap:8,fontSize:13,color:S[400]}}>
                   <span style={{color:"#2DD4BF"}}><Icon d={ic} size={14}/></span>{txt}
                 </div>
